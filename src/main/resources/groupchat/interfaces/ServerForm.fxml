@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="600.0" prefWidth="400.0" style="-fx-background-color: #f0f0f0;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.groupchatapp.controller.ServerController">
+    <children>
+        <VBox layoutX="0.0" layoutY="0.0" prefHeight="600.0" prefWidth="400.0" spacing="0.0" style="-fx-background-color: white;">
+            <HBox alignment="CENTER_LEFT" prefHeight="70.0" prefWidth="400.0" spacing="10.0" style="-fx-background-color: #e0e0e0; -fx-padding: 10;">
+                <children>
+                    <ImageView fx:id="pfp" fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
+                        <image>
+                            <Image url="@../assets/cloud-server.png" />
+                        </image>
+                    </ImageView>
+                    <VBox prefWidth="200.0" spacing="2.0" HBox.hgrow="ALWAYS">
+                        <children>
+                            <Label text="Whatsup' Server" textFill="#10c93f">
+                                <font>
+                                    <Font name="Bell MT Bold" size="20.0" />
+                                </font>
+                            </Label>
+                            <Label fx:id="clientCountLabel" text="Connected Clients: 0" textFill="#666666" />
+                        </children>
+                    </VBox>
+                    <Button fx:id="stopServerBtn" onAction="#stopServer" prefHeight="35.0" prefWidth="100.0" style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" text="Stop Server" />
+                </children>
+                <VBox.margin>
+                    <Insets bottom="5.0" />
+                </VBox.margin>
+            </HBox>
+
+            <ScrollPane fx:id="scrollPane" fitToWidth="true" prefHeight="470.0" prefWidth="400.0" style="-fx-background-color: white;" vbarPolicy="ALWAYS" VBox.vgrow="ALWAYS">
+                <content>
+                    <VBox fx:id="chatDisplay" prefWidth="380.0" spacing="8.0">
+                        <padding>
+                            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                        </padding>
+                    </VBox>
+                </content>
+            </ScrollPane>
+
+            <HBox alignment="CENTER" prefHeight="60.0" prefWidth="400.0" spacing="10.0" style="-fx-background-color: #e0e0e0; -fx-padding: 10;">
+                <children>
+                    <TextField fx:id="msgInput" prefHeight="40.0" prefWidth="280.0" promptText="Type your message here..." HBox.hgrow="ALWAYS" />
+                    <Button fx:id="imageUpload" onAction="#imageUploadOnAction" prefHeight="40.0" prefWidth="40.0" style="-fx-background-color: #4CAF50; -fx-border-color: transparent; -fx-cursor: hand; -fx-border-radius: 5px;">
+                        <graphic>
+                            <ImageView fitHeight="25.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true">
+                                <image>
+                                    <Image url="@../assets/import-export.png" />
+                                </image>
+                            </ImageView>
+                        </graphic>
+                    </Button>
+                    <Button fx:id="sendBtn" onAction="#sendMsg" prefHeight="40.0" prefWidth="40.0" style="-fx-background-color: #2196F3; -fx-border-color: transparent; -fx-cursor: hand; -fx-border-radius: 5px;">
+                        <graphic>
+                            <ImageView fitHeight="25.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true">
+                                <image>
+                                    <Image url="@../assets/send.png" />
+                                </image>
+                            </ImageView>
+                        </graphic>
+                    </Button>
+                </children>
+                <VBox.margin>
+                    <Insets top="5.0" />
+                </VBox.margin>
+            </HBox>
+        </VBox>
+    </children>
+</AnchorPane>
